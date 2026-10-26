@@ -122,7 +122,7 @@ function LiteKeystone:IsGroupKey(key)
     elseif IsInRaid(LE_PARTY_CATEGORY_HOME) then
         for i = 1, GetNumGroupMembers(LE_PARTY_CATEGORY_HOME) do
             local name, realm = UnitName("raid"..i)
-            local fullName = string.join('-', name, realm or self.playerRealm)
+            local fullName = name and string.join('-', name, realm or self.playerRealm)
             if key.playerName == fullName then
                 return true
             end
@@ -130,7 +130,7 @@ function LiteKeystone:IsGroupKey(key)
     elseif IsInGroup(LE_PARTY_CATEGORY_HOME) then
         for i = 1, GetNumGroupMembers(LE_PARTY_CATEGORY_HOME) - 1 do
             local name, realm = UnitName("party"..i)
-            local fullName = string.join('-', name, realm or self.playerRealm)
+            local fullName = name and string.join('-', name, realm or self.playerRealm)
             if key.playerName == fullName then
                 return true
             end
