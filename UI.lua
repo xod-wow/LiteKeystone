@@ -104,6 +104,14 @@ function LiteKeystoneInfoMixin:Update()
     self:UpdateActivities()
 end
 
+function LiteKeystoneInfoMixin:UpdateNextFrame()
+    self:SetScript('OnUpdate',
+        function ()
+            self:Update()
+            self:SetScript('OnUpdate', nil)
+        end)
+end
+
 function LiteKeystoneInfoMixin:GetAffixFrame(i)
     -- I am assuming these are in order
     for _, frame in ipairs(self.AffixesContainer:GetLayoutChildren()) do
@@ -293,7 +301,7 @@ function LiteKeystoneInfoMixin:OnEvent(event)
     if event == 'MYTHIC_PLUS_CURRENT_AFFIX_UPDATE' then
         self:UpdateAffixes()
     else
-        self:Update()
+        self:UpdateNextFrame()
     end
 end
 
