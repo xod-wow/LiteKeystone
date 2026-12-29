@@ -15,6 +15,7 @@ ignore:
 
 externals:
   Libs/LibStub: https://repos.curseforge.com/wow/libstub/trunk
+  Libs/AceComm-3.0: https://repos.curseforge.com/wow/ace3/trunk/AceComm-3.0
   Libs/LibOpenRaid-1.0: https://github.com/Tercioo/Open-Raid-Library.git
   Libs/LibDeflate: https://github.com/SafeteeWoW/LibDeflate.git
   Libs/LibDeflate: https://github.com/SafeteeWoW/LibDeflate.git
