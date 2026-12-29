@@ -1,0 +1,28 @@
+<Ui xmlns="http://www.blizzard.com/wow/ui/">
+
+  <Script file="Log.lua"/>
+
+  <Frame name="LiteKeystoneLogInfoTemplate" virtual="true" mixin="LiteKeystoneLogInfoMixin" hidden="true">
+    <Scripts>
+      <OnLoad method="OnLoad" inherit="append" />
+    </Scripts>
+    <Frames>
+      <Frame parentKey="EditScroll" inherits="ScrollingEditBoxTemplate">
+        <Anchors>
+          <Anchor point="TOPLEFT" x="16" y="-24" />
+          <Anchor point="BOTTOMRIGHT" x="-24" y="0" />
+        </Anchors>
+      </Frame>
+      <EventFrame parentKey="ScrollBar" inherits="MinimalScrollBar">
+          <KeyValues>
+              <KeyValue key="hideIfUnscrollable" value="true" type="boolean" />
+          </KeyValues>
+          <Anchors>
+              <Anchor relativeKey="$parent.EditScroll" point="TOPLEFT" relativePoint="TOPRIGHT" x="2" />
+              <Anchor relativeKey="$parent.EditScroll" point="BOTTOMLEFT" relativePoint="BOTTOMRIGHT" x="2" />
+          </Anchors>
+      </EventFrame>
+    </Frames>
+  </Frame>
+
+</Ui>

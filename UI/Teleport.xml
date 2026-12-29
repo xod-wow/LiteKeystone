@@ -1,0 +1,125 @@
+<Ui xmlns="http://www.blizzard.com/wow/ui/">
+
+  <Script file="Teleport.lua"/>
+
+  <Frame name="LiteKeystoneTeleportCategoryTemplate" inherits="LiteKeystoneStripeButtonTemplate" virtual="true">
+    <Size y="32" />
+    <Layers>
+      <Layer level="OVERLAY">
+        <FontString parentKey="Name" inherits="SystemFont_Large" justifyH="LEFT">
+          <Anchors>
+            <Anchor point="LEFT" x="8" />
+          </Anchors>
+        </FontString>
+        <Texture parentKey="Underline">
+          <Size y="2" />
+          <Color r="1" g="1" b="1" a="0.5" />
+          <Anchors>
+            <Anchor point="BOTTOMLEFT" y="3" />
+            <Anchor point="BOTTOMRIGHT" y="3" />
+          </Anchors>
+        </Texture>
+      </Layer>
+    </Layers>
+  </Frame>
+
+  <Button name="LiteKeystoneTeleportIconTemplate" inherits="InsecureActionButtonTemplate" mixin="LiteKeystoneTeleportIconMixin" motionScriptsWhileDisabled="true" virtual="true">
+    <Scripts>
+      <OnLoad method="OnLoad" />
+      <OnShow method="OnShow" />
+      <OnHide method="OnHide" />
+      <OnEvent method="OnEvent" />
+      <OnEnter method="OnEnter" />
+      <OnLeave function="GameTooltip_Hide" />
+      <OnSizeChanged method="OnSizeChanged" />
+    </Scripts>
+    <Frames>
+      <Cooldown parentKey="cooldown" inherits="CooldownFrameTemplate" />
+    </Frames>
+    <Layers>
+      <Layer level="OVERLAY">
+        <Texture parentKey="ProcLoopFlipbook" atlas="UI-HUD-ActionBar-Proc-Loop-Flipbook" hidden="true">
+          <Anchors> <Anchor point="CENTER" /> </Anchors>
+        </Texture>
+      </Layer>
+    </Layers>
+    <Animations>
+      <AnimationGroup parentKey="ProcLoop" looping="REPEAT">
+        <FlipBook parentKey="FlipAnim" childKey="ProcLoopFlipbook" duration="1" order="0" flipBookRows="6" flipBookColumns="5" flipBookFrames="30" flipBookFrameWidth="0" flipBookFrameHeight="0" />
+      </AnimationGroup>
+    </Animations>
+  </Button>
+
+  <Button name="LiteKeystoneTeleportButtonTemplate" mixin="LiteKeystoneTeleportButtonMixin" inherits="LiteKeystoneStripeButtonTemplate" virtual="true">
+    <Size y="32" />
+    <Frames>
+      <Button parentKey="Icon" inherits="LiteKeystoneTeleportIconTemplate">
+        <Size x="22" y="22" />
+        <Anchors>
+          <Anchor point="RIGHT" x="-16" />
+        </Anchors>
+      </Button>
+    </Frames>
+    <Layers>
+      <Layer level="OVERLAY">
+        <FontString parentKey="Zone" inherits="SystemFont_Med3" justifyH="LEFT">
+          <Size x="300" />
+          <Anchors>
+            <Anchor point="LEFT" x="8" />
+          </Anchors>
+        </FontString>
+        <FontString parentKey="Dungeon" inherits="SystemFont_Med3" justifyH="LEFT">
+          <Anchors>
+            <Anchor point="LEFT" relativePoint="RIGHT" relativeKey="$parent.Zone" x="8" />
+          </Anchors>
+        </FontString>
+
+      </Layer>
+    </Layers>
+  </Button>
+
+  <Frame name="LiteKeystoneTeleportInfoTemplate" virtual="true" mixin="LiteKeystoneTeleportInfoMixin" hidden="true">
+    <Scripts>
+      <OnLoad method="OnLoad" />
+    </Scripts>
+    <Frames>
+      <ScrollFrame parentKey="ScrollBox" inherits="WoWScrollBoxList">
+        <Anchors>
+          <Anchor point="TOPLEFT" x="16" y="-24" />
+          <Anchor point="BOTTOMRIGHT" x="-32" y="8" />
+        </Anchors>
+      </ScrollFrame>
+      <EventFrame parentKey="ScrollBar" inherits="MinimalScrollBar">
+        <KeyValues>
+          <KeyValue key="hideIfUnscrollable" value="true" type="boolean" />
+        </KeyValues>
+        <Anchors>
+          <Anchor point="TOPLEFT" relativeKey="$parent.ScrollBox" relativePoint="TOPRIGHT" x="8" y="0"/>
+          <Anchor point="BOTTOMLEFT" relativeKey="$parent.ScrollBox" relativePoint="BOTTOMRIGHT" x="8" y="0"/>
+        </Anchors>
+      </EventFrame>
+      <CheckButton parentKey="ShowAll" inherits="UICheckButtonArtTemplate">
+        <Size x="18" y="18" />
+        <Anchors>
+          <Anchor relativeKey="$parent.ScrollBox" point="BOTTOMRIGHT" relativePoint="TOPRIGHT" x="-16" />
+        </Anchors>
+        <Layers>
+          <Layer level="ARTWORK">
+            <FontString parentKey="Text" inherits="GameFontHighlight" text="Show all">
+              <Anchors>
+                <Anchor point="RIGHT" relativePoint="LEFT" x="-4" />
+              </Anchors>
+            </FontString>
+          </Layer>
+        </Layers>
+      </CheckButton>
+      <EditBox autofocus="false" inherits="SearchBoxTemplate" parentKey="Search" letters="40">
+        <Size x="145" y="20" />
+        <Anchors>
+          <Anchor point="RIGHT" relativeKey="$parent.ShowAll.Text" relativePoint="LEFT" x="-6" />
+        </Anchors>
+      </EditBox>
+    </Frames>
+  </Frame>
+
+</Ui>

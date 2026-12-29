@@ -312,17 +312,3 @@ function LiteKeystoneInfoMixin:Announce()
         LiteKeystone:ReportKeys(self:GetFilterMethod(), "GUILD")
     end
 end
-
-LiteKeystoneTabButtonMixin = {}
-
-function LiteKeystoneTabButtonMixin:OnLoad()
-    self:RegisterForClicks('AnyUp')
-    self:RegisterForDrag('LeftButton')
-end
-
-function LiteKeystoneTabButtonMixin:OnClick()
-    local parent = self:GetParent()
-    parent.selectedTab = self:GetID()
-    parent:Update()
-end
-

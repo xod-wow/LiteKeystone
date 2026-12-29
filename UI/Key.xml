@@ -1,0 +1,172 @@
+<Ui xmlns="http://www.blizzard.com/wow/ui/">
+
+  <Script file="Key.lua"/>
+
+  <Frame name="LiteKeystoneKeyButtonTemplate" mixin="LiteKeystoneKeyButtonMixin" inherits="LiteKeystoneStripeButtonTemplate" virtual="true">
+    <Size y="24" />
+
+    <Layers>
+      <Layer level="OVERLAY">
+
+        <FontString parentKey="Mine" inherits="SystemFont_Med3">
+          <Size x="16" />
+          <Anchors>
+            <Anchor point="LEFT" x="8" />
+          </Anchors>
+        </FontString>
+
+        <FontString parentKey="Rating" inherits="SystemFont_Med3" justifyH="LEFT">
+          <Size x="48" />
+          <Anchors>
+            <Anchor point="RIGHT" x="-48" />
+          </Anchors>
+        </FontString>
+
+        <FontString parentKey="PlayerName" inherits="SystemFont_Med3" justifyH="LEFT">
+          <Size x="200" />
+          <Anchors>
+            <Anchor point="LEFT" relativePoint="RIGHT" x="8" relativeKey="$parent.Mine" />
+          </Anchors>
+        </FontString>
+
+      </Layer>
+    </Layers>
+
+    <Frames>
+      <Button parentKey="Icon" inherits="LiteKeystoneTeleportIconTemplate">
+        <Size x="16" y="16" />
+        <Anchors>
+          <Anchor point="RIGHT" x="-8" />
+        </Anchors>
+      </Button>
+      <Frame parentKey="Keystone">
+        <Size y="24" />
+
+        <Anchors>
+          <Anchor point="LEFT" relativePoint="RIGHT" x="8" relativeKey="$parent.PlayerName" />
+          <Anchor point="RIGHT" relativePoint="LEFT" x="-8" relativeKey="$parent.Rating" />
+        </Anchors>
+
+        <Layers>
+          <Layer level="ARTWORK">
+            <FontString parentKey="Text" inherits="SystemFont_Med3" justifyH="LEFT" setAllPoints="true "/>
+          </Layer>
+        </Layers>
+
+        <Scripts>
+          <OnEnter>
+            local key = self:GetParent().key
+            if key then
+                GameTooltip:SetOwner(self, "ANCHOR_TOP")
+                GameTooltip:SetHyperlink(LiteKeystone:GetKeystoneLink(key))
+                local units = { 'player', 'party1', 'party2', 'party3', 'party4' }
+                GameTooltip_AddBlankLineToTooltip(GameTooltip)
+                GameTooltip_AddHighlightLine(GameTooltip, "LiteKeystone")
+                for _, unit in ipairs(units) do
+                    local name = UnitName(unit)
+                    local runInfo = LiteKeystone:GetUnitSummaryForMap(unit, key.mapID)
+                    if name and runInfo then
+                        GameTooltip:AddDoubleLine(name, runInfo.bestRunString)
+                    end
+                end
+                GameTooltip:Show()
+            end
+          </OnEnter>
+          <OnLeave function="GameTooltip_Hide" />
+          <OnMouseUp>
+            local key = self:GetParent().key
+            if key then
+                HandleModifiedItemClick(LiteKeystone:GetKeystoneLink(key))
+            end
+          </OnMouseUp>
+        </Scripts>
+      </Frame>
+    </Frames>
+
+  </Frame>
+
+  <Frame name="LiteKeystoneKeyHeaderTemplate" virtual="true">
+    <Size y="24" />
+    <Layers>
+      <Layer level="ARTWORK">
+        <Texture parentKey="Underline">
+          <Size y="2" />
+          <Color r="1" g="1" b="1" a="0.5" />
+          <Anchors>
+            <Anchor point="BOTTOMLEFT" />
+            <Anchor point="BOTTOMRIGHT" />
+          </Anchors>
+        </Texture>
+      </Layer>
+    </Layers>
+
+    <Frames>
+      <Button parentKey="Rating" mixin="LiteKeystoneKeyHeaderButtonMixin" text="RATING">
+        <Scripts><OnClick method="OnClick" /></Scripts>
+        <Size x="48" y="24" />
+        <NormalFont style="SystemFont_Med3" />
+        <ButtonText>
+          <Anchors><Anchor point="TOPLEFT" y="-1" /></Anchors>
+        </ButtonText>
+        <Anchors>
+          <Anchor point="RIGHT" x="-48" />
+        </Anchors>
+      </Button>
+
+      <Button parentKey="PlayerName" mixin="LiteKeystoneKeyHeaderButtonMixin" text="Player">
+        <Scripts><OnClick method="OnClick" /></Scripts>
+        <Size x="200" y="24" />
+        <NormalFont style="SystemFont_Med3" />
+        <ButtonText>
+          <Anchors><Anchor point="TOPLEFT" y="-1" /></Anchors>
+        </ButtonText>
+        <Anchors>
+          <Anchor point="LEFT" x="32" />
+        </Anchors>
+      </Button>
+
+      <Button parentKEy="Keystone" mixin="LiteKeystoneKeyHeaderButtonMixin" text="Keystone">
+        <Scripts><OnClick method="OnClick" /></Scripts>
+        <Size x="200" y="24" />
+        <NormalFont style="SystemFont_Med3" />
+        <ButtonText>
+          <Anchors><Anchor point="TOPLEFT" y="-1" /></Anchors>
+        </ButtonText>
+        <Anchors>
+          <Anchor point="LEFT" relativePoint="RIGHT" x="8" relativeKey="$parent.PlayerName" />
+          <Anchor point="RIGHT" relativePoint="LEFT" x="-8" relativeKey="$parent.Rating" />
+        </Anchors>
+      </Button>
+    </Frames>
+  </Frame>
+
+  <Frame name="LiteKeystoneKeyInfoTemplate" virtual="true" mixin="LiteKeystoneKeyInfoMixin" hidden="true">
+    <Scripts>
+        <OnLoad method="OnLoad" />
+    </Scripts>
+    <Frames>
+      <Frame parentKey="Header" inherits="LiteKeystoneKeyHeaderTemplate">
+        <Anchors>
+          <Anchor point="TOPLEFT" x="16" y="-16" />
+          <Anchor point="TOPRIGHT" x="-32" y="-16" />
+        </Anchors>
+      </Frame>
+      <ScrollFrame parentKey="ScrollBox" inherits="WoWScrollBoxList">
+        <Anchors>
+          <Anchor point="TOPLEFT" x="16" y="-44" />
+          <Anchor point="BOTTOMRIGHT" x="-32" y="0" />
+        </Anchors>
+      </ScrollFrame>
+      <EventFrame parentKey="ScrollBar" inherits="MinimalScrollBar">
+        <KeyValues>
+          <KeyValue key="hideIfUnscrollable" value="true" type="boolean" />
+        </KeyValues>
+        <Anchors>
+          <Anchor point="TOPLEFT" relativeKey="$parent.ScrollBox" relativePoint="TOPRIGHT" x="8" y="0"/>
+          <Anchor point="BOTTOMLEFT" relativeKey="$parent.ScrollBox" relativePoint="BOTTOMRIGHT" x="8" y="0"/>
+        </Anchors>
+      </EventFrame>
+    </Frames>
+  </Frame>
+
+</Ui>

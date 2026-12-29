@@ -1,0 +1,186 @@
+<Ui xmlns="http://www.blizzard.com/wow/ui/">
+
+<!--
+
+  Copyright 2020 Mike Battersby
+
+  LiteKeystone is free software: you can redistribute it and/or modify it under
+  the terms of the GNU General Public License, version 2, as published by
+  the Free Software Foundation.
+
+  LiteKeystone is distributed in the hope that it will be useful, but WITHOUT
+  ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or
+  FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License for
+  more details.
+
+  The file LICENSE.txt included with LiteKeystone contains a copy of the
+  license. If the LICENSE.txt file is missing, you can find a copy at
+  http://www.gnu.org/licenses/old-licenses/gpl-2.0.txt
+
+-->
+
+  <Script file="Dungeon.lua"/>
+
+  <Frame name="LiteKeystoneDungeonButtonTemplate" mixin="LiteKeystoneDungeonButtonMixin" inherits="LiteKeystoneStripeButtonTemplate" virtual="true">
+    <Size y="36" />
+
+    <Scripts>
+      <OnEnter method="OnEnter" />
+      <OnLeave method="OnLeave" />
+    </Scripts>
+
+    <Layers>
+      <Layer level="OVERLAY">
+
+        <FontString parentKey="Map" inherits="SystemFont_Med3" justifyH="LEFT">
+          <Color r="0.784" g="0.270" b="0.980" />
+          <Size x="270" />
+          <Anchors>
+            <Anchor point="LEFT" x="8" />
+          </Anchors>
+        </FontString>
+
+        <FontString parentKey="OverallScore" inherits="SystemFont_Med3">
+          <Size x="48" />
+          <Anchors>
+            <Anchor point="LEFT" relativePoint="RIGHT" x="6" relativeKey="$parent.Map" />
+          </Anchors>
+        </FontString>
+
+        <FontString parentKey="KeyLevel" inherits="SystemFont_Med3" justifyH="RIGHT">
+          <Color r="1" g="1" b="0" />
+          <Size x="48" />
+          <Anchors>
+            <Anchor point="LEFT" relativePoint="RIGHT" x="16" relativeKey="$parent.OverallScore" />
+          </Anchors>
+        </FontString>
+
+        <FontString parentKey="MapTimer" inherits="SystemFont_Med1" justifyH="RIGHT">
+          <Color r="1" g="1" b="0" />
+          <Size x="72" />
+          <Anchors>
+            <Anchor point="LEFT" relativePoint="RIGHT" x="10" relativeKey="$parent.KeyLevel" />
+          </Anchors>
+        </FontString>
+
+        <FontString parentKey="KeyTimer" inherits="SystemFont_Med1" justifyH="RIGHT">
+          <Color r="1" g="1" b="0" />
+          <Size x="72" />
+          <Anchors>
+            <Anchor point="LEFT" relativePoint="RIGHT" x="16" relativeKey="$parent.MapTimer" />
+          </Anchors>
+        </FontString>
+
+        <FontString parentKey="KeyTimerDiff" inherits="SystemFont_Med1" justifyH="RIGHT">
+          <Color r="1" g="1" b="0" />
+          <Size x="72" />
+          <Anchors>
+            <Anchor point="LEFT" relativePoint="RIGHT" x="16" relativeKey="$parent.KeyTimer" />
+          </Anchors>
+        </FontString>
+
+      </Layer>
+    </Layers>
+    <Frames>
+      <Button parentKey="Icon" inherits="LiteKeystoneTeleportIconTemplate">
+        <Size x="22" y="22" />
+        <Anchors>
+          <Anchor point="RIGHT" x="-16" />
+        </Anchors>
+      </Button>
+    </Frames>
+
+  </Frame>
+
+  <Frame name="LiteKeystoneDungeonHeaderTemplate" virtual="true">
+    <Size y="24" />
+    <Layers>
+      <Layer level="ARTWORK">
+        <Texture parentKey="Underline">
+          <Size y="2" />
+          <Color r="1" g="1" b="1" a="0.5" />
+          <Anchors>
+            <Anchor point="BOTTOMLEFT" />
+            <Anchor point="BOTTOMRIGHT" />
+          </Anchors>
+        </Texture>
+      </Layer>
+
+      <Layer level="OVERLAY">
+
+        <FontString parentKey="Map" inherits="SystemFont_Med3" text="LFG_TYPE_DUNGEON" justifyH="LEFT">
+          <Size x="270" />
+          <Anchors>
+            <Anchor point="LEFT" x="8" />
+          </Anchors>
+        </FontString>
+
+        <FontString parentKey="OverallScore" inherits="SystemFont_Med3" justifyH="CENTER" text="RATING">
+          <Size x="48" />
+          <Anchors>
+            <Anchor point="CENTER" relativePoint="RIGHT" x="30" relativeKey="$parent.Map" />
+          </Anchors>
+        </FontString>
+
+        <FontString parentKey="KeyLevel" inherits="SystemFont_Med3" justifyH="CENTER" text="LEVEL">
+          <Size x="48" />
+          <Anchors>
+            <Anchor point="CENTER" x="72" relativePoint="CENTER" relativeKey="$parent.OverallScore" />
+          </Anchors>
+        </FontString>
+
+        <FontString parentKey="MapTimer" inherits="SystemFont_Med3" justifyH="CENTER" text="Timer">
+          <Size x="72" />
+          <Anchors>
+            <Anchor point="CENTER" x="80" relativeKey="$parent.KeyLevel" />
+          </Anchors>
+        </FontString>
+
+        <FontString parentKey="KeyTimer" inherits="SystemFont_Med3" justifyH="CENTER" text="Time">
+          <Size x="72" />
+          <Anchors>
+            <Anchor point="CENTER" x="82" relativeKey="$parent.MapTimer" />
+          </Anchors>
+        </FontString>
+
+        <FontString parentKey="KeyTimerDiff" inherits="SystemFont_Med3" justifyH="CENTER" text="+/- Time">
+          <Size x="80" />
+          <Anchors>
+            <Anchor point="CENTER" x="78" relativeKey="$parent.KeyTimer" />
+          </Anchors>
+        </FontString>
+
+      </Layer>
+    </Layers>
+  </Frame>
+
+  <Frame name="LiteKeystoneDungeonInfoTemplate" virtual="true" mixin="LiteKeystoneDungeonInfoMixin" hidden="true">
+    <Scripts>
+      <OnLoad method="OnLoad" />
+    </Scripts>
+    <Frames>
+      <Frame parentKey="Header" inherits="LiteKeystoneDungeonHeaderTemplate">
+        <Anchors>
+          <Anchor point="TOPLEFT" x="16" y="-16" />
+          <Anchor point="TOPRIGHT" x="-32" y="-16" />
+        </Anchors>
+      </Frame>
+      <ScrollFrame parentKey="ScrollBox" inherits="WoWScrollBoxList">
+        <Anchors>
+          <Anchor point="TOPLEFT" x="16" y="-44" />
+          <Anchor point="BOTTOMRIGHT" x="-32" y="0" />
+        </Anchors>
+      </ScrollFrame>
+      <EventFrame parentKey="ScrollBar" inherits="MinimalScrollBar">
+        <KeyValues>
+          <KeyValue key="hideIfUnscrollable" value="true" type="boolean" />
+        </KeyValues>
+        <Anchors>
+          <Anchor point="TOPLEFT" relativeKey="$parent.ScrollBox" relativePoint="TOPRIGHT" x="8" y="0"/>
+          <Anchor point="BOTTOMLEFT" relativeKey="$parent.ScrollBox" relativePoint="BOTTOMRIGHT" x="8" y="0"/>
+        </Anchors>
+      </EventFrame>
+    </Frames>
+  </Frame>
+
+</Ui>

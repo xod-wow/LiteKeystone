@@ -1,0 +1,248 @@
+<Ui xmlns="http://www.blizzard.com/wow/ui/">
+
+<!--
+
+  Copyright 2020 Mike Battersby
+
+  LiteKeystone is free software: you can redistribute it and/or modify it under
+  the terms of the GNU General Public License, version 2, as published by
+  the Free Software Foundation.
+
+  LiteKeystone is distributed in the hope that it will be useful, but WITHOUT
+  ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or
+  FITNESS FOR A PARTICULAR PURPOSE. See the GNU General Public License for
+  more details.
+
+  The file LICENSE.txt included with LiteKeystone contains a copy of the
+  license. If the LICENSE.txt file is missing, you can find a copy at
+  http://www.gnu.org/licenses/old-licenses/gpl-2.0.txt
+
+-->
+
+  <Include file="Templates.xml"/>
+  <Include file="Teleport.xml"/>
+  <Include file="Dungeon.xml"/>
+  <Include file="Key.xml"/>
+  <Include file="Log.xml"/>
+
+  <Script file="UI.lua"/>
+
+  <Frame name="LiteKeystoneInfo" parent="UIParent" hidden="true" framestrata="DIALOG" movable="true" mixin="LiteKeystoneInfoMixin" inherits="TooltipBackdropTemplate">
+
+    <Size x="760" y="540" />
+
+    <Anchors>
+      <Anchor point="CENTER" />
+    </Anchors>
+
+    <Scripts>
+      <OnLoad inherit="append" method="OnLoad" />
+      <OnShow inherit="append" method="OnShow" />
+      <OnHide method="OnHide" />
+      <OnEvent method="OnEvent" />
+    </Scripts>
+
+    <Frames>
+      <Button parentKey="Tab1" inherits="LiteKeystoneInfoTabTemplate" text="ALL" id="1">
+        <Anchors>
+          <Anchor point="BOTTOMLEFT" relativePoint="TOPLEFT" x="32" y="-2"/>
+        </Anchors>
+      </Button>
+
+      <Button parentKey="Tab2" inherits="LiteKeystoneInfoTabTemplate" text="GUILD" id="2">
+        <Anchors>
+          <Anchor point="LEFT" relativeKey="$parent.Tab1" relativePoint="RIGHT" />
+        </Anchors>
+      </Button>
+
+      <Button parentKey="Tab3" inherits="LiteKeystoneInfoTabTemplate" text="Group" id="3">
+        <Anchors>
+          <Anchor point="LEFT" relativeKey="$parent.Tab2" relativePoint="RIGHT" />
+        </Anchors>
+      </Button>
+
+      <Button parentKey="Tab4" inherits="LiteKeystoneInfoTabTemplate" text="Mine" id="4">
+        <Anchors>
+          <Anchor point="LEFT" relativeKey="$parent.Tab3" relativePoint="RIGHT" />
+        </Anchors>
+      </Button>
+
+      <Button parentKey="TabRight" inherits="LiteKeystoneInfoTabTemplate" text="DUNGEONS" id="9">
+        <Anchors>
+          <Anchor point="BOTTOMRIGHT" relativePoint="TOPRIGHT" x="-32" y="-2" />
+        </Anchors>
+        <Scripts>
+            <OnLoad inherit="append"> self.Text:SetTextColor(1, 1, 0) </OnLoad>
+        </Scripts>
+      </Button>
+
+      <Button parentKey="TabRight2" inherits="LiteKeystoneInfoTabTemplate" text="Teleports" id="8">
+        <Anchors>
+          <Anchor point="RIGHT" relativeKey="$parent.TabRight" relativePoint="LEFT" />
+        </Anchors>
+        <Scripts>
+            <OnLoad inherit="append"> self.Text:SetTextColor(1, 1, 0) </OnLoad>
+        </Scripts>
+      </Button>
+
+      <!--@debug@-->
+      <Button parentKey="TabLog" inherits="LiteKeystoneInfoTabTemplate" text="GUILD_BANK_LOG" id="7">
+        <Anchors>
+          <Anchor point="RIGHT" relativeKey="$parent.TabRight2" relativePoint="LEFT" />
+        </Anchors>
+        <Scripts>
+            <OnLoad inherit="append"> self.Text:SetTextColor(0, 1, 1) </OnLoad>
+        </Scripts>
+      </Button>
+      <!--@end-debug@-->
+
+      <Frame parentKey="Key" inherits="LiteKeystoneKeyInfoTemplate">
+        <Anchors>
+          <Anchor point="TOPLEFT" />
+          <Anchor point="BOTTOMRIGHT" y="120" />
+        </Anchors>
+      </Frame>
+
+      <Frame parentKey="Log" inherits="LiteKeystoneLogInfoTemplate">
+        <Anchors>
+          <Anchor point="TOPLEFT" />
+          <Anchor point="BOTTOMRIGHT" y="120" />
+        </Anchors>
+      </Frame>
+
+      <Frame parentKey="Teleport" inherits="LiteKeystoneTeleportInfoTemplate">
+        <Anchors>
+          <Anchor point="TOPLEFT" />
+          <Anchor point="BOTTOMRIGHT" y="120" />
+        </Anchors>
+      </Frame>
+
+      <Frame parentKey="Dungeon" inherits="LiteKeystoneDungeonInfoTemplate">
+        <Anchors>
+          <Anchor point="TOPLEFT" />
+          <Anchor point="BOTTOMRIGHT" y="120" />
+        </Anchors>
+      </Frame>
+
+      <Button parentKey="CloseButton" inherits="UIPanelCloseButton">
+        <Anchors>
+          <Anchor point="BOTTOMRIGHT" relativePoint="TOPRIGHT" x="-2" y="-2" />
+        </Anchors>
+      </Button>
+
+      <Button parentKey="ScaleUpButton">
+        <Size x="16" y="16" />
+        <Anchors>
+          <Anchor point="TOPRIGHT" relativePoint="TOPRIGHT" x="-6" y="-6" />
+        </Anchors>
+        <NormalTexture file="Interface\Buttons\UI-PlusButton-UP" />
+        <HighlightTexture file="Interface\Buttons\UI-PlusButton-Hilight" alphaMode="ADD" />
+        <Scripts>
+          <OnClick>
+            local s = Clamp(LiteKeystone.db.uiScale + 0.1, 0.5, 1.5)
+            LiteKeystone.db.uiScale = s
+            self:GetParent():UpdateScale()
+          </OnClick>
+        </Scripts>
+      </Button>
+
+      <Button parentKey="ScaleDownButton">
+        <Size x="16" y="16" />
+        <Anchors>
+          <Anchor point="RIGHT" relativePoint="LEFT" relativeKey="$parent.ScaleUpButton" />
+        </Anchors>
+        <NormalTexture file="Interface\Buttons\UI-MinusButton-UP" />
+        <HighlightTexture file="Interface\Buttons\UI-PlusButton-Hilight" alphaMode="ADD" />
+        <Scripts>
+          <OnClick>
+            local s = Clamp(LiteKeystone.db.uiScale - 0.1, 0.5, 1.5)
+            LiteKeystone.db.uiScale = s
+            self:GetParent():UpdateScale()
+          </OnClick>
+        </Scripts>
+      </Button>
+
+      <Button parentKey="AnnounceButton" inherits="UIPanelButtonTemplate" text="CHAT_ANNOUNCE">
+        <Size x="96" y="22" />
+        <Anchors>
+          <Anchor point="TOP" relativePoint="BOTTOM" relativeKey="$parent.Key" y="-8"/>
+        </Anchors>
+        <Scripts>
+          <OnClick>
+            self:GetParent():Announce()
+          </OnClick>
+        </Scripts>
+      </Button>
+
+      <Frame parentKey="AffixesContainer" inherits="VerticalLayoutFrame">
+        <Size x="1" y="1"/>
+        <KeyValues>
+          <KeyValue key="spacing" value="4" type="number"/>
+        </KeyValues>
+        <Anchors>
+          <Anchor point="BOTTOMRIGHT" x="-20" y="16"/>
+        </Anchors>
+      </Frame>
+
+    </Frames>
+
+    <Layers>
+      <Layer level="ARTWORK">
+        <FontString justifyV="TOP" inherits="GameFontHighlightMedium" text="DUNGEON_SCORE">
+          <Size x="200" y="0"/>
+          <Anchors>
+            <Anchor point="BOTTOM" y="44" />
+          </Anchors>
+        </FontString>
+        <FontString parentKey="OverallScore" inherits="GameFontNormalHuge">
+          <Anchors>
+            <Anchor point="BOTTOM" y="16" />
+          </Anchors>
+        </FontString>
+        <FontString parentKey="RunHistory" inherits="GameFontNormalMed1">
+          <Color r="0" g="1" b="0" />
+          <Anchors>
+            <Anchor point="BOTTOMLEFT" x="20" y="80" />
+          </Anchors>
+        </FontString>
+        <FontString parentKey="RunHistoryTitle" inherits="GameFontHighlight">
+          <Anchors>
+            <Anchor point="BOTTOMLEFT" x="20" y="100" />
+          </Anchors>
+        </FontString>
+        <FontString parentKey="Resilience" inherits="GameFontHighlightMedium" justifyH="CENTER">
+          <Anchors>
+            <Anchor point="BOTTOM" x="0" y="70" />
+          </Anchors>
+        </FontString>
+      </Layer>
+    </Layers>
+  </Frame>
+
+  <Button name="LiteKeystoneToggleButton">
+    <Size x="24" y="24"/>
+    <NormalTexture atlas="socialqueuing-icon-group" />
+    <Anchors>
+      <Anchor point="RIGHT" relativeTo="PVEFrameCloseButton" relativePoint="LEFT" x="-4" />
+    </Anchors>
+    <Scripts>
+      <OnLoad>
+        local parent = PVEFrame
+        self:SetParent(parent)
+        self:SetFrameStrata(parent.CloseButton:GetFrameStrata())
+        self:SetFrameLevel(parent.CloseButton:GetFrameLevel())
+      </OnLoad>
+      <OnClick>
+        local shown = LiteKeystoneInfo:IsShown()
+        LiteKeystoneInfo:SetShown(not shown)
+      </OnClick>
+      <OnEnter>
+        GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
+        GameTooltip:AddLine("LiteKeystone")
+        GameTooltip:Show()
+      </OnEnter>
+      <OnLeave function="GameTooltip_Hide" />
+    </Scripts>
+  </Button>
+
+</Ui>
