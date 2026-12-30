@@ -58,7 +58,7 @@
             local key = self:GetParent().key
             if key then
                 GameTooltip:SetOwner(self, "ANCHOR_TOP")
-                GameTooltip:SetHyperlink(LiteKeystone:GetKeystoneLink(key))
+                GameTooltip:SetHyperlink(key.link)
                 local units = { 'player', 'party1', 'party2', 'party3', 'party4' }
                 GameTooltip_AddBlankLineToTooltip(GameTooltip)
                 GameTooltip_AddHighlightLine(GameTooltip, "LiteKeystone")
@@ -76,7 +76,7 @@
           <OnMouseUp>
             local key = self:GetParent().key
             if key then
-                HandleModifiedItemClick(LiteKeystone:GetKeystoneLink(key))
+                HandleModifiedItemClick(key.link)
             end
           </OnMouseUp>
         </Scripts>

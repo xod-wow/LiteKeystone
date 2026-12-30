@@ -1,6 +1,4 @@
-<Ui xmlns="http://www.blizzard.com/wow/ui/">
-
-<!--
+--[[----------------------------------------------------------------------------
 
   Copyright 2020 Mike Battersby
 
@@ -17,8 +15,13 @@
   license. If the LICENSE.txt file is missing, you can find a copy at
   http://www.gnu.org/licenses/old-licenses/gpl-2.0.txt
 
--->
+----------------------------------------------------------------------------]]--
 
-  <Script file="LiteKeystone.lua"/>
+local _, ns = ...
 
-</Ui>
+local printTag = ORANGE_FONT_COLOR_CODE.."LiteKeystone: "..FONT_COLOR_CODE_CLOSE
+
+function ns.printf(fmt, ...)
+    local msg = string.format(fmt, ...)
+    SELECTED_CHAT_FRAME:AddMessage(printTag .. msg)
+end

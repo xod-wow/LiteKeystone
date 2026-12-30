@@ -10,6 +10,14 @@
 
 embeds.xml
 
-LiteKeystone.xml
+Print.lua
+Callback.lua
+MessageLog.lua
+CurrentActivity.lua
+Key.lua
+LiteKeystone.lua
+AutoInsertKeystone.lua
 DataBroker.lua
+TeleportData.lua
+
 UI\UI.xml

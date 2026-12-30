@@ -17,6 +17,8 @@
 
 ----------------------------------------------------------------------------]]--
 
+local _, ns = ...
+
 local ldb = LibStub:GetLibrary("LibDataBroker-1.1")
 
 local function OnClick(_self, _mouseButton)
@@ -56,5 +58,5 @@ end
 
 EventUtil.ContinueOnPlayerLogin(
     function ()
-        LiteKeystone:RegisterCallback(dataObj, Update)
+        ns.RegisterCallback(dataObj, Update)
     end)

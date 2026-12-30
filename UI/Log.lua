@@ -17,10 +17,12 @@
 
 ----------------------------------------------------------------------------]]--
 
+local _, ns = ...
+
 LiteKeystoneLogInfoMixin = {}
 
 function LiteKeystoneLogInfoMixin:Update()
-    local text = table.concat(LiteKeystone.messageLog, "\n")
+    local text = table.concat(ns.GetLogMessages(), "\n")
     local editBox = self.EditScroll:GetEditBox()
     if text ~= editBox:GetText() then
         local scrollBox = self.EditScroll:GetScrollBox()

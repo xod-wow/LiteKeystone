@@ -17,6 +17,8 @@
 
 ----------------------------------------------------------------------------]]--
 
+local _, ns = ...
+
 LiteKeystoneKeyButtonMixin = {}
 
 function LiteKeystoneKeyButtonMixin:Initialize(key)
@@ -24,19 +26,19 @@ function LiteKeystoneKeyButtonMixin:Initialize(key)
 
     self.Mine:SetText(key.source == 'mine' and '*' or '')
     self.PlayerName:SetText(LiteKeystone:GetPlayerName(key, true))
-    local plus = LiteKeystone:GetRatingIncreaseForTimingKey(key)
+    local plus = ns.Key.GetRatingIncreaseForTiming(key)
     if plus > 0 then
-        self.Keystone.Text:SetText(LiteKeystone:GetKeyText(key) .. ' + ' .. tostring(plus))
+        self.Keystone.Text:SetText(ns.Key.GetText(key) .. ' + ' .. tostring(plus))
     else
-        self.Keystone.Text:SetText(LiteKeystone:GetKeyText(key))
+        self.Keystone.Text:SetText(ns.Key.GetText(key))
     end
     self.Rating:SetText(key.rating or '?')
-    self.Icon:SetByID(key.mapID, LiteKeystone:IsKeyActiveLFG(key))
+    self.Icon:SetByID(key.mapID, ns.Key.IsActiveLFG(key))
 end
 
 function LiteKeystoneKeyButtonMixin:OnClick()
     if mouseButton == 'LeftButton' and IsModifiedClick("CHATLINK") then
-        ChatEdit_InsertLink(LiteKeystone:GetKeyText(self.key))
+        ChatEdit_InsertLink(ns.Key.GetText(self.key))
     end
 end
 

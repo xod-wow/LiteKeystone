@@ -17,6 +17,8 @@
 
 ----------------------------------------------------------------------------]]--
 
+local _, ns = ...
+
 LiteKeystoneInfoMixin = {}
 
 function LiteKeystoneInfoMixin:UpdateTabs()
@@ -60,11 +62,11 @@ end
 
 function LiteKeystoneInfoMixin:GetFilterMethod()
     if self.selectedTab == 2 then
-        return 'IsGuildKey'
+        return 'IsGuild'
     elseif self.selectedTab == 3 then
-        return 'IsGroupKey'
+        return 'IsGroup'
     elseif self.selectedTab == 4 then
-        return 'IsMyKey'
+        return 'IsMySource'
     end
 end
 
@@ -102,6 +104,8 @@ function LiteKeystoneInfoMixin:Update()
     self:UpdateResilienceLevel()
     self:UpdateRunHistory()
     self:UpdateActivities()
+
+    self:UpdateScale()
 end
 
 function LiteKeystoneInfoMixin:UpdateNextFrame()
@@ -205,8 +209,6 @@ local UpdateEvents = {
 }
 
 function LiteKeystoneInfoMixin:OnShow()
-    self:UpdateScale()
-
     FrameUtil.RegisterFrameForEvents(self, UpdateEvents)
 
     -- This is what ChallengesFrame does in OnShow to update the info
@@ -219,14 +221,14 @@ function LiteKeystoneInfoMixin:OnShow()
     LiteKeystone:RequestData()
     LiteKeystone:UpdateKeyRatings()
 
-    LiteKeystone:RegisterCallback(self, self.Update)
+    ns.RegisterCallback(self, self.Update)
 
     self:Update()
 end
 
 function LiteKeystoneInfoMixin:OnHide()
     FrameUtil.UnregisterFrameForEvents(self, UpdateEvents)
-    LiteKeystone:UnregisterCallback(self)
+    ns.UnregisterCallback(self)
 end
 
 local RunColors = {

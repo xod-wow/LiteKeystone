@@ -17,6 +17,8 @@
 
 ----------------------------------------------------------------------------]]--
 
+local _, ns = ...
+
 LiteKeystoneDungeonButtonMixin = {}
 
 function LiteKeystoneDungeonButtonMixin:OnEnter()
@@ -24,7 +26,7 @@ function LiteKeystoneDungeonButtonMixin:OnEnter()
     for i = 2, 27 do
         if #gains >= 10 then break end
         local fakeKey = { mapID = self.dungeon.mapID, keyLevel = i }
-        local gain = LiteKeystone:GetRatingIncreaseForTimingKey(fakeKey)
+        local gain = ns.Key.GetRatingIncreaseForTiming(fakeKey)
         if gain > 0 then
             table.insert(gains, { i, format('+%d', math.floor(gain+0.5)) })
         end
